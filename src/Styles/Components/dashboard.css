@@ -1,99 +1,77 @@
 /**
- * APPLEN SOLUTIONS – DJ Investor Portal
+ * NEEL DARJI – Investor Portal
  * File: src/Styles/Components/dashboard.css
  * 
- * Institutional Investment Dashboard Header & Summary Metrics
- * Elegant corporate greeting, KYC compliance progress indicator,
- * and 4 minimalist, high-trust wealth management metric cards.
+ * Compact Welcome Header, KYC Verification Progress Card,
+ * and 4 Horizontal Overview KPI Cards.
  */
 
 .dashboard-hero {
-  background: #FFFFFF;
-  border-bottom: 1px solid var(--color-border);
-  padding: 2.25rem 0 2rem;
-  margin-bottom: 2rem;
+  background: transparent;
+  padding: 1.5rem 0 0;
+  margin-bottom: 1.25rem;
 }
 
 .dashboard-hero-content {
-  max-width: 1400px;
+  max-width: 1360px;
   margin: 0 auto;
   padding: 0 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
+  gap: 1.15rem;
 }
 
 /* ==========================================================================
-   TOP HEADER: GREETING & COMPLIANCE PROGRESS
+   1. WELCOME & KYC PROGRESS ROW
    ========================================================================== */
 .hero-header {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 2rem;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
 }
 
 .hero-titles {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  max-width: 720px;
-}
-
-.hero-pretitle-row {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
+  gap: 0.25rem;
+  max-width: 680px;
+  min-width: 0;
 }
 
 .hero-pretitle {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--color-accent-gold-dark);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.hero-account-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
   font-size: 0.725rem;
   font-weight: 600;
-  color: var(--color-text-muted);
-  background: var(--color-bg-light);
-  border: 1px solid var(--color-border);
-  padding: 0.2rem 0.55rem;
-  border-radius: var(--radius-sm);
+  color: var(--color-accent-green);
+  letter-spacing: 0.03em;
 }
 
 .hero-title {
-  font-family: var(--font-display);
-  font-size: 1.75rem;
-  font-weight: 800;
-  color: var(--color-dark-navy);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
   letter-spacing: -0.025em;
   line-height: 1.2;
 }
 
 .hero-subtitle {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   color: var(--color-text-secondary);
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
-/* Overall Document Submission Progress Card */
+/* Compact KYC Progress Card */
 .verification-progress-card {
-  background: var(--color-bg-subtle);
+  background: var(--color-white);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 1.15rem 1.35rem;
+  border-radius: var(--radius-lg);
+  padding: 0.9rem 1.15rem;
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
-  min-width: 300px;
+  gap: 0.5rem;
+  width: 310px;
+  max-width: 100%;
+  flex-shrink: 0;
   box-shadow: var(--shadow-xs);
 }
 
@@ -101,15 +79,16 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.75rem;
 }
 
 .progress-title {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  color: var(--color-dark-navy);
+  gap: 0.4rem;
+  font-size: 0.785rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
 }
 
 .progress-title svg {
@@ -118,230 +97,208 @@
 }
 
 .progress-percentage-value {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 800;
   color: var(--color-accent-green);
+  font-variant-numeric: tabular-nums;
 }
 
 .progress-track {
   width: 100%;
   height: 7px;
-  background: #E2E8F0;
+  background: #E9EEF4;
   border-radius: var(--radius-pill);
   overflow: hidden;
 }
 
 .progress-indicator {
   height: 100%;
-  background: linear-gradient(90deg, var(--color-accent-green) 0%, #10B981 100%);
+  background: var(--color-accent-green);
   border-radius: var(--radius-pill);
-  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .progress-caption {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
+  gap: 0.5rem;
+  font-size: 0.725rem;
+  color: var(--color-text-secondary);
 }
 
 .progress-status-chip {
+  font-size: 0.6875rem;
   font-weight: 600;
+  color: var(--color-status-uploaded);
+  background: var(--color-status-uploaded-bg);
+  padding: 0.12rem 0.48rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.progress-status-chip.complete {
   color: var(--color-accent-green);
+  background: var(--color-accent-green-bg);
 }
 
 /* ==========================================================================
-   SUMMARY METRIC CARDS (4 CARDS)
+   2. FOUR COMPACT KPI CARDS
    ========================================================================== */
 .summary-cards-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.25rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
 }
 
 .summary-card {
-  background: #FFFFFF;
-  border-radius: var(--radius-md);
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
   border: 1px solid var(--color-border);
-  position: relative;
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+  padding: 0.9rem 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .summary-card:hover {
-  transform: translateY(-2px);
   border-color: var(--color-border-hover);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-sm);
 }
 
-.summary-card-inner {
-  padding: 1.25rem 1.35rem;
+.summary-icon-wrapper {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 0.75rem;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.summary-card.card-total .summary-icon-wrapper {
+  background: #F1F4F8;
+  color: var(--color-primary-navy);
+}
+
+.summary-card.card-pending .summary-icon-wrapper {
+  background: var(--color-status-pending-bg);
+  color: var(--color-status-pending);
+}
+
+.summary-card.card-uploaded .summary-icon-wrapper {
+  background: var(--color-status-uploaded-bg);
+  color: var(--color-status-uploaded);
+}
+
+.summary-card.card-verified .summary-icon-wrapper {
+  background: var(--color-status-verified-bg);
+  color: var(--color-status-verified);
 }
 
 .summary-card-text {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.15rem;
+  min-width: 0;
 }
 
 .summary-label {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.summary-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
 .summary-count {
-  font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 800;
-  color: var(--color-dark-navy);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
   line-height: 1.1;
-  letter-spacing: -0.03em;
-  margin-top: 2px;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
 }
 
 .summary-hint {
-  font-size: 0.725rem;
+  font-size: 0.7rem;
   color: var(--color-text-light);
-  margin-top: 2px;
+  white-space: nowrap;
 }
 
-.summary-icon-wrapper {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-md);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.2rem;
-  flex-shrink: 0;
-  background: var(--color-bg-light);
-  color: var(--color-primary-navy);
-  border: 1px solid var(--color-border);
-}
-
-/* Subtle Institutional Bottom Accent Stripe */
-.summary-card-accent {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-}
-
-.summary-card-accent.accent-navy {
-  background: var(--color-primary-navy);
-}
-
-.summary-card-accent.accent-amber {
-  background: var(--color-status-pending);
-}
-
-.summary-card-accent.accent-blue {
-  background: var(--color-status-uploaded);
-}
-
-.summary-card-accent.accent-green {
-  background: var(--color-accent-green);
-}
-
-/* Specific icon background adjustments */
-.summary-card.card-pending .summary-icon-wrapper {
-  background: #FFFBEB;
-  color: var(--color-status-pending);
-  border-color: var(--color-status-pending-border);
-}
-
-.summary-card.reviewer-pending-stat-card {
-  border-color: #FDE68A;
-  background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF7 100%);
-}
-
-.summary-card.reviewer-pending-stat-card:hover {
-  border-color: #FCD34D;
-  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.12);
-}
-
-.summary-card.reviewer-pending-stat-card .summary-count {
-  color: #B45309;
-}
-
-.summary-card.card-uploaded .summary-icon-wrapper {
-  background: var(--color-light-blue);
-  color: var(--color-status-uploaded);
-  border-color: var(--color-status-uploaded-border);
-}
-
-.summary-card.card-verified .summary-icon-wrapper {
-  background: var(--color-accent-green-bg);
-  color: var(--color-accent-green);
-  border-color: var(--color-status-verified-border);
-}
-
-/* Responsive grid across all devices */
-@media (max-width: 1024px) {
-  .dashboard-hero-content {
-    padding: 0 1.25rem;
+/* ==========================================================================
+   3. RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .summary-hint {
+    display: none;
   }
+}
+
+@media (max-width: 960px) {
   .summary-cards-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .summary-hint {
+    display: inline;
   }
 }
 
-@media (max-width: 768px) {
-  .dashboard-hero {
-    padding: 1.75rem 0 1.5rem;
-  }
+@media (max-width: 780px) {
   .hero-header {
     flex-direction: column;
-    gap: 1.25rem;
-  }
-  .hero-titles {
-    max-width: 100%;
+    align-items: stretch;
+    gap: 1rem;
   }
   .verification-progress-card {
-    min-width: 0;
     width: 100%;
   }
 }
 
 @media (max-width: 640px) {
+  .dashboard-hero {
+    padding-top: 1.15rem;
+    margin-bottom: 1rem;
+  }
   .dashboard-hero-content {
-    padding: 0 0.85rem;
+    padding: 0 1rem;
+    gap: 0.9rem;
   }
   .hero-title {
-    font-size: 1.45rem;
-  }
-  .hero-subtitle {
-    font-size: 0.825rem;
+    font-size: 1.325rem;
   }
   .summary-cards-grid {
-    grid-template-columns: 1fr;
-    gap: 0.85rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
   }
-  .summary-card-inner {
-    padding: 1rem 1.15rem;
+  .summary-card {
+    padding: 0.8rem 0.85rem;
+    gap: 0.65rem;
+  }
+  .summary-hint {
+    display: none;
   }
   .summary-count {
-    font-size: 1.75rem;
+    font-size: 1.325rem;
   }
 }
 
 @media (max-width: 420px) {
-  .hero-title {
-    font-size: 1.3rem;
+  .summary-cards-grid {
+    grid-template-columns: 1fr;
   }
-  .hero-pretitle-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.35rem;
+  .summary-hint {
+    display: inline;
   }
 }

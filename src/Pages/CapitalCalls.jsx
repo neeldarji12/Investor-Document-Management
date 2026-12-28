@@ -1,5 +1,5 @@
 /**
- * APPLEN SOLUTIONS – DJ Investor Portal
+ * NEEL DARJI – Investor Portal
  * File: src/Pages/CapitalCalls.jsx
  * 
  * Capital Calls & Drawdown Management Page
@@ -20,7 +20,7 @@ const CAPITAL_CALLS_HISTORY = [
   {
     id: 'CC-2025-004',
     purpose: 'Series B Drawdown: NovaPay Global & Working Reserve',
-    fund: 'Applen Growth Fund I',
+    fund: 'NEEL DARJI Growth Fund I',
     callAmount: '$3,200,000',
     noticeDate: 'Nov 12, 2025',
     dueDate: 'Nov 26, 2025',
@@ -30,7 +30,7 @@ const CAPITAL_CALLS_HISTORY = [
   {
     id: 'CC-2025-003',
     purpose: 'Growth Tranche: Veritas BioHealth Labs & Follow-on Tranches',
-    fund: 'Applen Growth Fund I',
+    fund: 'NEEL DARJI Growth Fund I',
     callAmount: '$4,500,000',
     noticeDate: 'Jul 05, 2025',
     dueDate: 'Jul 20, 2025',
@@ -40,7 +40,7 @@ const CAPITAL_CALLS_HISTORY = [
   {
     id: 'CC-2024-002',
     purpose: 'Apex Cloud Infrastructure Series A Syndication',
-    fund: 'Applen Growth Fund I',
+    fund: 'NEEL DARJI Growth Fund I',
     callAmount: '$2,500,000',
     noticeDate: 'Dec 02, 2024',
     dueDate: 'Dec 16, 2024',
@@ -50,7 +50,7 @@ const CAPITAL_CALLS_HISTORY = [
   {
     id: 'CC-2024-001',
     purpose: 'Initial Limited Partner Commitment Drawdown & Fund Setup',
-    fund: 'Applen Growth Fund I',
+    fund: 'NEEL DARJI Growth Fund I',
     callAmount: '$8,050,000',
     noticeDate: 'Feb 10, 2024',
     dueDate: 'Feb 25, 2024',

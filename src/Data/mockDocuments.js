@@ -1,5 +1,5 @@
 /**
- * APPLEN SOLUTIONS – DJ Investor Portal
+ * NEEL DARJI – Investor Portal
  * File: src/Data/mockDocuments.js
  * 
  * Initial mock document dataset containing 8 fictional documents across 
@@ -12,44 +12,44 @@ const createSampleDocPreview = (title, status, docNumber, notes) => {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
     <defs>
       <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#f8fafc" />
-        <stop offset="100%" stop-color="#e2e8f0" />
+        <stop offset="0%" stop-color="#f5f7fa" />
+        <stop offset="100%" stop-color="#e5eaf0" />
       </linearGradient>
     </defs>
     <rect width="600" height="800" fill="url(#grad)" rx="12" />
-    <rect x="20" y="20" width="560" height="760" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="8" />
+    <rect x="20" y="20" width="560" height="760" fill="#ffffff" stroke="#e5eaf0" stroke-width="2" rx="10" />
     
     <!-- Header Banner -->
-    <rect x="40" y="45" width="520" height="70" fill="#0f172a" rx="6" />
-    <text x="60" y="85" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#ffffff">APPLEN SOLUTIONS PORTAL</text>
-    <text x="60" y="103" font-family="Arial, sans-serif" font-size="12" fill="#94a3b8">OFFICIAL INVESTOR DOCUMENT RECORD</text>
+    <rect x="40" y="45" width="520" height="70" fill="#172b45" rx="8" />
+    <text x="60" y="83" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="bold" fill="#ffffff">NEEL DARJI INVESTOR PORTAL</text>
+    <text x="60" y="103" font-family="Inter, Arial, sans-serif" font-size="11" fill="#9fb0c4">OFFICIAL INVESTOR DOCUMENT RECORD</text>
     
     <!-- Document Title & Badge -->
-    <text x="60" y="160" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#1e293b">${title}</text>
-    <rect x="60" y="175" width="120" height="26" rx="13" fill="#e0f2fe" />
-    <text x="75" y="193" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#0369a1">${status.toUpperCase()}</text>
+    <text x="60" y="160" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="bold" fill="#172b45">${title}</text>
+    <rect x="60" y="175" width="126" height="26" rx="13" fill="#eaf3fc" />
+    <text x="76" y="193" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#4285d4">${status.toUpperCase()}</text>
     
     <!-- Meta fields -->
-    <text x="60" y="240" font-family="Arial, sans-serif" font-size="13" fill="#64748b">Document ID: <tspan font-weight="bold" fill="#1e293b">${docNumber}</tspan></text>
-    <text x="60" y="270" font-family="Arial, sans-serif" font-size="13" fill="#64748b">Verification Authority: <tspan font-weight="bold" fill="#1e293b">DJ Compliance Bureau</tspan></text>
-    <text x="60" y="300" font-family="Arial, sans-serif" font-size="13" fill="#64748b">Security Level: <tspan font-weight="bold" fill="#1e293b">Class 2 Verified Investor</tspan></text>
+    <text x="60" y="240" font-family="Inter, Arial, sans-serif" font-size="13" fill="#68778a">Document ID: <tspan font-weight="bold" fill="#172b45">${docNumber}</tspan></text>
+    <text x="60" y="270" font-family="Inter, Arial, sans-serif" font-size="13" fill="#68778a">Verification Authority: <tspan font-weight="bold" fill="#172b45">ND Compliance Bureau</tspan></text>
+    <text x="60" y="300" font-family="Inter, Arial, sans-serif" font-size="13" fill="#68778a">Security Level: <tspan font-weight="bold" fill="#172b45">Class 2 Verified Investor</tspan></text>
     
     <!-- Decorative Watermark/Box -->
-    <rect x="60" y="340" width="480" height="260" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="6 4" rx="8" />
-    <text x="80" y="380" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#334155">Summary &amp; Attestation:</text>
-    <text x="80" y="415" font-family="Arial, sans-serif" font-size="13" fill="#475569">${notes}</text>
-    <text x="80" y="445" font-family="Arial, sans-serif" font-size="12" fill="#64748b">This record demonstrates official investor verification criteria.</text>
-    <text x="80" y="475" font-family="Arial, sans-serif" font-size="12" fill="#64748b">Validated against national identity &amp; financial compliance matrices.</text>
+    <rect x="60" y="340" width="480" height="260" fill="#f5f7fa" stroke="#e5eaf0" stroke-width="1.5" stroke-dasharray="6 4" rx="8" />
+    <text x="80" y="380" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="bold" fill="#172b45">Summary &amp; Attestation:</text>
+    <text x="80" y="415" font-family="Inter, Arial, sans-serif" font-size="13" fill="#4c5d73">${notes}</text>
+    <text x="80" y="445" font-family="Inter, Arial, sans-serif" font-size="12" fill="#68778a">This record demonstrates official investor verification criteria.</text>
+    <text x="80" y="475" font-family="Inter, Arial, sans-serif" font-size="12" fill="#68778a">Validated against national identity &amp; financial compliance matrices.</text>
     
     <!-- Simulated Stamp -->
-    <circle cx="450" cy="500" r="45" fill="none" stroke="#2563eb" stroke-width="3" opacity="0.6"/>
-    <text x="415" y="495" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#2563eb">SEALED &amp;</text>
-    <text x="418" y="515" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#2563eb">RECORDED</text>
+    <circle cx="450" cy="500" r="45" fill="none" stroke="#26966c" stroke-width="3" opacity="0.65"/>
+    <text x="415" y="495" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#26966c">SEALED &amp;</text>
+    <text x="418" y="515" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#26966c">RECORDED</text>
     
     <!-- Footer -->
-    <line x1="60" y1="670" x2="540" y2="670" stroke="#cbd5e1" stroke-width="1" />
-    <text x="60" y="700" font-family="Arial, sans-serif" font-size="11" fill="#94a3b8">Applen Solutions • DJ Investor Portal • System Generated Preview</text>
-    <text x="60" y="720" font-family="Arial, sans-serif" font-size="10" fill="#cbd5e1">Confidential &amp; Proprietary. Unauthorized distribution prohibited.</text>
+    <line x1="60" y1="670" x2="540" y2="670" stroke="#e5eaf0" stroke-width="1" />
+    <text x="60" y="700" font-family="Inter, Arial, sans-serif" font-size="11" fill="#68778a">NEEL DARJI • Investor Document Management Portal • System Generated Preview</text>
+    <text x="60" y="720" font-family="Inter, Arial, sans-serif" font-size="10" fill="#94a3b8">Confidential &amp; Proprietary. Unauthorized distribution prohibited.</text>
   </svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 };

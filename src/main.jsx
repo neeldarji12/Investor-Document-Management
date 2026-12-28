@@ -1,5 +1,5 @@
 /**
- * APPLEN SOLUTIONS – DJ Investor Portal
+ * NEEL DARJI – Investor Portal
  * File: src/main.jsx
  * 
  * Application entrypoint mounting the React root with React Router's BrowserRouter.

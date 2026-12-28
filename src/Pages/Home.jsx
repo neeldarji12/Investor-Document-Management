@@ -1,5 +1,5 @@
 /**
- * APPLEN SOLUTIONS – DJ Investor Portal
+ * NEEL DARJI – Investor Portal
  * File: src/Pages/Home.jsx
  * 
  * Institutional Home / Landing Page
@@ -55,13 +55,13 @@ const Home = () => {
       {/* ==================================================================
           SECTION 1: HERO SECTION (id="home")
           ================================================================== */}
-      <section id="home" className="home-hero" aria-label="Welcome to DJ Investor Portal">
+      <section id="home" className="home-hero" aria-label="Welcome to NEEL DARJI Investor Portal">
         <div className="hero-container">
           {/* Left Column: Messaging & CTAs */}
           <div className="hero-content">
             <div className="hero-badge">
               <FiShield className="badge-icon" aria-hidden="true" />
-              <span>APPLEN SOLUTIONS | INVESTOR SERVICES</span>
+              <span>NEEL DARJI | INVESTOR PORTAL</span>
             </div>
 
             <h1 className="hero-title">
@@ -356,7 +356,7 @@ const Home = () => {
       <section id="about" className="home-section benefits-section" aria-label="About Us and Portal Advantages">
         <div className="home-section-container">
           <div className="section-header">
-            <span className="section-tag">ABOUT APPLEN SOLUTIONS</span>
+            <span className="section-tag">ABOUT NEEL DARJI</span>
             <h2 className="section-title">Why Choose Our Investor Portal?</h2>
             <p className="section-desc">
               Engineered specifically for accredited investors, family offices, and institutional fund managers who require precision, security, and velocity in document management.
@@ -508,11 +508,11 @@ const Home = () => {
                 For fund inquiries, subscription execution, and institutional onboarding assistance.
               </p>
               <div className="contact-card-highlight">
-                investor-relations@applen-solutions.demo
+                Mon – Fri, 08:00 – 18:00 EST
               </div>
               <div className="contact-card-timing">
                 <FiClock aria-hidden="true" />
-                <span>Mon – Fri, 08:00 – 18:00 EST</span>
+                <span>Direct LP desk assistance</span>
               </div>
             </div>
 
@@ -526,7 +526,7 @@ const Home = () => {
                 Direct inquiries regarding KYC document approvals, AML screening, and audit reason resolutions.
               </p>
               <div className="contact-card-highlight">
-                compliance@dj-portal.demo
+                NEEL DARJI Compliance Desk
               </div>
               <div className="contact-card-timing">
                 <FiClock aria-hidden="true" />
@@ -534,21 +534,21 @@ const Home = () => {
               </div>
             </div>
 
-            {/* Card 3: Institutional Telephone */}
+            {/* Card 3: Institutional Headquarters */}
             <div className="contact-card">
               <div className="contact-icon-box">
                 <FiPhone aria-hidden="true" />
               </div>
               <h3 className="contact-card-title">Direct Desk &amp; Headquarters</h3>
               <p className="contact-card-desc">
-                Toll-free institutional line and registered private equity administrative office.
+                Registered institutional administrative office and LP relations desk.
               </p>
               <div className="contact-card-highlight">
-                +1 (800) 555-APPLEN (Toll-Free)
+                100 Financial District Blvd, Suite 4200
               </div>
               <div className="contact-card-timing">
                 <FiMapPin aria-hidden="true" />
-                <span>100 Financial District Blvd, New York, NY</span>
+                <span>New York, NY</span>
               </div>
             </div>
           </div>

@@ -1,8 +1,8 @@
 /**
- * APPLEN SOLUTIONS – DJ Investor Portal
+ * NEEL DARJI – Investor Portal
  * File: src/Components/SearchBar.jsx
  * 
- * Controlled search input for filtering documents dynamically by title or filename.
+ * Controlled search input for filtering documents by title or filename.
  */
 
 import React from 'react';
@@ -12,7 +12,7 @@ import '../Styles/Components/searchBar.css';
 const SearchBar = ({
   searchTerm,
   onSearchChange,
-  placeholder = 'Search documents by title...'
+  placeholder = 'Search by document name or filename...'
 }) => {
   return (
     <div className="search-bar-wrapper">

@@ -1,5 +1,5 @@
 /**
- * APPLEN SOLUTIONS – DJ Investor Portal
+ * NEEL DARJI – Investor Portal
  * File: src/Components/StatusBadge.jsx
  * 
  * Reusable status indicator badge supporting:

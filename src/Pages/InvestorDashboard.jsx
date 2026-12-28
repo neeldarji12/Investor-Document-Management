@@ -1,28 +1,29 @@
 /**
- * APPLEN SOLUTIONS – DJ Investor Portal
+ * NEEL DARJI – Investor Portal
  * File: src/Pages/InvestorDashboard.jsx
  * 
- * Main investor dashboard view allowing investors to track document checklists,
- * upload required documents, inspect PDF/image previews, replace rejected files,
- * and filter/search their personal document repository.
+ * Investor Workspace – Documents & KYC Management
  */
 
 import React, { useState, useMemo } from 'react';
-import { 
-  FiX, 
-  FiDownload, 
-  FiCheckCircle, 
-  FiAlertCircle, 
-  FiInfo, 
-  FiAlertTriangle 
+import {
+  FiX,
+  FiDownload,
+  FiCheckCircle,
+  FiAlertCircle,
+  FiInfo,
+  FiAlertTriangle
 } from 'react-icons/fi';
 import Dashboard from '../Components/Dashboard.jsx';
 import DocumentChecklist from '../Components/DocumentChecklist.jsx';
-import SearchBar from '../Components/SearchBar.jsx';
 import FilterPanel from '../Components/FilterPanel.jsx';
 import ConfirmModal from '../Components/ConfirmModal.jsx';
 import StatusBadge from '../Components/StatusBadge.jsx';
-import { filterDocuments, formatDate } from '../Utils/documentHelpers.js';
+import {
+  filterDocuments,
+  formatDate,
+  groupDocumentsByCategory
+} from '../Utils/documentHelpers.js';
 import { formatFileSize, isPdfFile } from '../Utils/fileValidation.js';
 import '../Styles/Pages/investorDashboard.css';
 
@@ -35,18 +36,12 @@ const InvestorDashboard = ({
   onReplaceDocument,
   onRemoveDocument
 }) => {
-  // Search and filter states
   const [searchTerm, setSearchTerm] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('All');
   const [statusFilter, setStatusFilter] = useState('All');
-
-  // Preview modal state
   const [previewDoc, setPreviewDoc] = useState(null);
-
-  // Remove confirmation modal state
   const [docToRemove, setDocToRemove] = useState(null);
 
-  // Filtered documents using pure calculation (no unnecessary useEffect)
   const filteredDocs = useMemo(() => {
     return filterDocuments(documents, {
       searchTerm,
@@ -54,6 +49,14 @@ const InvestorDashboard = ({
       status: statusFilter
     });
   }, [documents, searchTerm, categoryFilter, statusFilter]);
+
+  const categorySummary = useMemo(() => {
+    const grouped = groupDocumentsByCategory(filteredDocs);
+    return ['Identity', 'Financial', 'Immigration']
+      .filter((cat) => grouped[cat])
+      .map((cat) => `${cat}: ${grouped[cat].length}`)
+      .join(' · ');
+  }, [filteredDocs]);
 
   const handleResetFilters = () => {
     setSearchTerm('');
@@ -72,26 +75,16 @@ const InvestorDashboard = ({
     }
   };
 
-  const handleOpenPreview = (doc) => {
-    setPreviewDoc(doc);
-  };
-
-  const handleClosePreview = () => {
-    setPreviewDoc(null);
-  };
-
   return (
     <div className="investor-dashboard-page">
-      {/* Metrics & Overview Banner */}
       <Dashboard
         pretitle="Investor Self-Service Portal"
-        title="Investor Document Management"
+        title="Welcome back, David Jenkins"
         subtitle="Upload, verify, and maintain all mandatory identification, financial, and immigration records required for KYC approval."
         stats={stats}
       />
 
       <main className="dashboard-main-container">
-        {/* Temporary Notification Banner */}
         {actionNotification && (
           <div
             className={`action-notification-banner ${actionNotification.type}`}
@@ -115,40 +108,34 @@ const InvestorDashboard = ({
           </div>
         )}
 
-        {/* Toolbar: Search & Filters */}
-        <section className="dashboard-toolbar" aria-label="Document Controls">
-          <div className="toolbar-top-row">
-            <SearchBar
-              searchTerm={searchTerm}
-              onSearchChange={setSearchTerm}
-              placeholder="Search document by title or filename..."
-            />
-          </div>
+        {/* Unified Document Management Toolbar */}
+        <FilterPanel
+          searchTerm={searchTerm}
+          onSearchChange={setSearchTerm}
+          searchPlaceholder="Search by document name or filename..."
+          categoryFilter={categoryFilter}
+          onCategoryChange={setCategoryFilter}
+          statusFilter={statusFilter}
+          onStatusChange={setStatusFilter}
+          onResetFilters={handleResetFilters}
+          totalMatching={filteredDocs.length}
+          totalDocuments={documents.length}
+          categorySummary={categorySummary}
+        />
 
-          <FilterPanel
-            categoryFilter={categoryFilter}
-            onCategoryChange={setCategoryFilter}
-            statusFilter={statusFilter}
-            onStatusChange={setStatusFilter}
-            onResetFilters={handleResetFilters}
-            totalMatching={filteredDocs.length}
-            totalDocuments={documents.length}
-          />
-        </section>
-
-        {/* Categorized Document Checklist */}
+        {/* Collapsible Categories & Compact Document Rows */}
         <DocumentChecklist
           documents={filteredDocs}
           mode="investor"
           onUpload={onUploadDocument}
           onReplace={onReplaceDocument}
           onRequestRemove={handleRequestRemove}
-          onPreview={handleOpenPreview}
+          onPreview={(doc) => setPreviewDoc(doc)}
           onResetFilters={handleResetFilters}
         />
       </main>
 
-      {/* Document Removal Confirmation Modal */}
+      {/* Removal Confirmation Modal */}
       <ConfirmModal
         isOpen={Boolean(docToRemove)}
         title="Remove Uploaded Document"
@@ -156,15 +143,15 @@ const InvestorDashboard = ({
           docToRemove ? (
             <div>
               <p>
-                Are you sure you want to remove <strong>"{docToRemove.title}"</strong> (File: {docToRemove.fileName})?
+                Are you sure you want to remove <strong>"{docToRemove.title}"</strong> ({docToRemove.fileName})?
               </p>
-              <p style={{ marginTop: '0.5rem', color: '#dc2626', fontSize: '0.825rem' }}>
-                This file will be permanently cleared and the document status will revert to <strong>Pending</strong>.
+              <p style={{ marginTop: '0.5rem', color: '#DC5656', fontSize: '0.82rem' }}>
+                This file will be cleared and the document status will revert to <strong>Pending</strong>.
               </p>
             </div>
           ) : ''
         }
-        confirmText="Yes, Remove Document"
+        confirmText="Remove Document"
         cancelText="Keep Document"
         type="danger"
         onConfirm={handleConfirmRemove}
@@ -175,7 +162,7 @@ const InvestorDashboard = ({
       {previewDoc && (
         <div
           className="preview-modal-backdrop"
-          onClick={handleClosePreview}
+          onClick={() => setPreviewDoc(null)}
           role="dialog"
           aria-modal="true"
           aria-labelledby="preview-modal-title"
@@ -184,14 +171,13 @@ const InvestorDashboard = ({
             className="preview-modal-content"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Header */}
             <div className="preview-modal-header">
               <div className="preview-title-group">
                 <h3 id="preview-modal-title" className="preview-modal-title">
                   {previewDoc.title}
                 </h3>
                 <span className="preview-modal-subtitle">
-                  {previewDoc.category} Category • {previewDoc.fileName || 'Document File'} ({formatFileSize(previewDoc.fileSize)})
+                  {previewDoc.category} • {previewDoc.fileName || 'Document File'} ({formatFileSize(previewDoc.fileSize)})
                 </span>
               </div>
 
@@ -212,7 +198,7 @@ const InvestorDashboard = ({
                 <button
                   type="button"
                   className="preview-btn-action"
-                  onClick={handleClosePreview}
+                  onClick={() => setPreviewDoc(null)}
                   aria-label="Close preview"
                 >
                   <FiX />
@@ -221,7 +207,6 @@ const InvestorDashboard = ({
               </div>
             </div>
 
-            {/* Body */}
             <div className="preview-modal-body">
               {previewDoc.previewUrl ? (
                 isPdfFile(previewDoc.fileType, previewDoc.fileName) ? (
@@ -238,16 +223,15 @@ const InvestorDashboard = ({
                   />
                 )
               ) : (
-                <div style={{ textAlign: 'center', color: '#64748b' }}>
-                  <p>No preview visual is available for this document.</p>
+                <div style={{ textAlign: 'center', color: '#68778A' }}>
+                  <p>No preview is available for this document.</p>
                 </div>
               )}
             </div>
 
-            {/* Footer with audit metadata */}
             <div className="preview-modal-footer">
-              <span>Selected at: {formatDate(previewDoc.selectedAt)}</span>
-              <span>DJ Investor Portal Secure Document Viewer</span>
+              <span>Uploaded: {formatDate(previewDoc.selectedAt)}</span>
+              <span>NEEL DARJI Investor Portal</span>
             </div>
           </div>
         </div>

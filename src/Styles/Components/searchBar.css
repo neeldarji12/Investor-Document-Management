@@ -1,49 +1,46 @@
 /**
- * APPLEN SOLUTIONS – DJ Investor Portal
+ * NEEL DARJI – Investor Portal
  * File: src/Styles/Components/searchBar.css
- * 
- * Modern Fintech Search Input Bar
- * Minimalist container with high-contrast search icon, focus ring,
- * and quick-clear action.
  */
 
 .search-bar-wrapper {
   position: relative;
   width: 100%;
-  max-width: 440px;
+  min-width: 220px;
 }
 
 .search-input-container {
   display: flex;
   align-items: center;
   position: relative;
-  background: #FFFFFF;
+  background: var(--color-bg-light);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 0 0.85rem;
+  border-radius: var(--radius-sm);
+  padding: 0 0.7rem;
+  height: 36px;
   transition: all var(--transition-fast);
-  box-shadow: var(--shadow-xs);
 }
 
 .search-input-container:focus-within {
-  border-color: var(--color-primary-navy);
-  box-shadow: 0 0 0 3px rgba(20, 43, 69, 0.08);
+  background: var(--color-white);
+  border-color: var(--color-accent-green);
+  box-shadow: 0 0 0 3px rgba(38, 150, 108, 0.12);
 }
 
 .search-icon {
-  font-size: 1rem;
-  color: var(--color-text-muted);
-  margin-right: 0.65rem;
+  font-size: 0.92rem;
+  color: var(--color-text-light);
+  margin-right: 0.5rem;
   flex-shrink: 0;
 }
 
 .search-input {
   width: 100%;
-  padding: 0.6rem 0;
+  height: 100%;
   border: none;
   outline: none;
-  font-size: 0.85rem;
-  color: var(--color-dark-navy);
+  font-size: 0.8125rem;
+  color: var(--color-text-primary);
   background: transparent;
   font-family: var(--font-sans);
 }
@@ -53,19 +50,16 @@
 }
 
 .search-clear-btn {
-  background: none;
-  border: none;
-  color: var(--color-text-muted);
-  cursor: pointer;
-  padding: 3px;
+  color: var(--color-text-light);
+  padding: 2px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-pill);
+  border-radius: 50%;
   transition: all var(--transition-fast);
 }
 
 .search-clear-btn:hover {
-  background: var(--color-bg-light);
-  color: var(--color-dark-navy);
+  background: #E2E8F0;
+  color: var(--color-text-primary);
 }

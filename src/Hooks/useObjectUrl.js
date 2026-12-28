@@ -1,5 +1,5 @@
 /**
- * APPLEN SOLUTIONS – DJ Investor Portal
+ * NEEL DARJI – Investor Portal
  * File: src/Hooks/useObjectUrl.js
  * 
  * Custom hook to manage lifecycle of browser Object URLs (URL.createObjectURL).

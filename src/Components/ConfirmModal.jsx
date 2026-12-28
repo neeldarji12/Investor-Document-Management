@@ -1,5 +1,5 @@
 /**
- * APPLEN SOLUTIONS – DJ Investor Portal
+ * NEEL DARJI – Investor Portal
  * File: src/Components/ConfirmModal.jsx
  * 
  * Reusable modal dialog for verifying critical user actions such as

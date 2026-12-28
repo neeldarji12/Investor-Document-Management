@@ -1,5 +1,5 @@
 /**
- * APPLEN SOLUTIONS – DJ Investor Portal
+ * NEEL DARJI – Investor Portal
  * File: src/Components/UploadControl.jsx
  * 
  * Secure file upload component featuring drag-and-drop, strict client-side validation

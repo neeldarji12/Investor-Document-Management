@@ -1,0 +1,161 @@
+/**
+ * NEEL DARJI – Investor Portal
+ * File: src/Styles/Components/RejectionPanel.css
+ * 
+ * Compact expandable rejection reason panel replacing oversized alerts.
+ */
+
+.rejection-panel {
+  grid-column: 1 / -1;
+  background: var(--color-status-rejected-bg);
+  border: 1px solid var(--color-status-rejected-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.rejection-panel-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.85rem;
+}
+
+.rejection-summary-left {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.rejection-icon {
+  font-size: 0.95rem;
+  color: var(--color-status-rejected);
+  flex-shrink: 0;
+}
+
+.rejection-summary-text {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.rejection-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #9A2626;
+  white-space: nowrap;
+}
+
+.rejection-excerpt {
+  font-size: 0.765rem;
+  color: #B43838;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 560px;
+}
+
+.rejection-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #9A2626;
+  background: #FFFFFF;
+  border: 1px solid var(--color-status-rejected-border);
+  border-radius: 6px;
+  padding: 0.25rem 0.6rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background var(--transition-fast);
+}
+
+.rejection-toggle-btn:hover {
+  background: #FCE4E4;
+}
+
+.rejection-panel-details {
+  border-top: 1px solid var(--color-status-rejected-border);
+  background: #FFF9F9;
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.rejection-detail-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.rejection-detail-label {
+  font-size: 0.675rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #9A2626;
+}
+
+.rejection-detail-value {
+  font-size: 0.8rem;
+  color: #7A2323;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.rejection-detail-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 0.25rem;
+}
+
+/* Verification details expandable strip (for Reviewer Verified docs) */
+.verification-details-panel {
+  grid-column: 1 / -1;
+  background: var(--color-status-verified-bg);
+  border: 1px solid var(--color-status-verified-border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.785rem;
+  color: #1B6B4D;
+}
+
+.verification-details-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.verification-details-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+@media (max-width: 640px) {
+  .rejection-panel-summary {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .rejection-excerpt {
+    white-space: normal;
+    max-width: 100%;
+  }
+  .rejection-toggle-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

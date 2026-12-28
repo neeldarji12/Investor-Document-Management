@@ -1,5 +1,5 @@
 /**
- * APPLEN SOLUTIONS – DJ Investor Portal
+ * NEEL DARJI – Investor Portal
  * File: src/Utils/fileValidation.js
  * 
  * Provides file type and size validation logic, human-friendly size formatters,

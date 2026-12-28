@@ -1,5 +1,5 @@
 /**
- * APPLEN SOLUTIONS – DJ Investor Portal
+ * NEEL DARJI – Investor Portal
  * File: src/Hooks/useDocuments.js
  * 
  * Custom hook to manage documents state, workflow state transitions,
@@ -154,57 +154,76 @@ export const useDocuments = (initialData = initialMockDocuments) => {
   }, [notify]);
 
   /**
-   * Reviewer marks an Under Review document as Verified.
-   * Workflow: Under Review -> Verified
+   * Reviewer marks an Uploaded or Under Review document as Verified.
+   * Workflow: Uploaded | Under Review -> Verified
    */
   const verifyDocument = useCallback((docId) => {
     let docTitle = 'Document';
+    let didUpdate = false;
+    const verifiedAt = new Date().toISOString();
 
     setDocuments((prevDocs) =>
       prevDocs.map((doc) => {
-        if (doc.id === docId && doc.status === 'Under Review') {
+        if (doc.id === docId && (doc.status === 'Under Review' || doc.status === 'Uploaded')) {
           docTitle = doc.title;
+          didUpdate = true;
           return {
             ...doc,
             status: 'Verified',
-            rejectionReason: null
+            rejectionReason: null,
+            verifiedAt
           };
         }
         return doc;
       })
     );
 
-    notify(`"${docTitle}" verified successfully! Marked as Verified.`, 'success');
+    if (didUpdate) {
+      notify(`"${docTitle}" approved and marked as Verified.`, 'success');
+    }
   }, [notify]);
 
   /**
-   * Reviewer rejects an Under Review document with mandatory reason.
-   * Workflow: Under Review -> Rejected
+   * Reviewer rejects or requests replacement for an Uploaded or Under Review document with mandatory reason.
+   * Workflow: Uploaded | Under Review -> Rejected
    */
-  const rejectDocument = useCallback((docId, reason) => {
+  const rejectDocument = useCallback((docId, reason, options = {}) => {
     if (!reason || !reason.trim()) {
-      notify('Rejection requires an explanatory reason.', 'error');
+      notify('A reason or instruction note is required.', 'error');
       return false;
     }
 
     let docTitle = 'Document';
+    let didUpdate = false;
+    const isReplacementRequest = Boolean(options.isReplacementRequest);
 
     setDocuments((prevDocs) =>
       prevDocs.map((doc) => {
-        if (doc.id === docId && doc.status === 'Under Review') {
+        if (doc.id === docId && (doc.status === 'Under Review' || doc.status === 'Uploaded')) {
           docTitle = doc.title;
+          didUpdate = true;
           return {
             ...doc,
             status: 'Rejected',
-            rejectionReason: reason.trim()
+            rejectionReason: reason.trim(),
+            rejectionType: isReplacementRequest ? 'replacement' : 'rejection',
+            rejectedAt: new Date().toISOString()
           };
         }
         return doc;
       })
     );
 
-    notify(`"${docTitle}" was rejected. The investor has been notified with your reason.`, 'error');
-    return true;
+    if (didUpdate) {
+      notify(
+        isReplacementRequest
+          ? `Replacement requested for "${docTitle}". The investor has been notified.`
+          : `"${docTitle}" was rejected. The investor has been notified with your reason.`,
+        isReplacementRequest ? 'warning' : 'error'
+      );
+      return true;
+    }
+    return false;
   }, [notify]);
 
   /**

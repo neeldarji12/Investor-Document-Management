@@ -1,5 +1,5 @@
 /**
- * APPLEN SOLUTIONS – DJ Investor Portal
+ * NEEL DARJI – Investor Portal
  * File: src/Utils/documentHelpers.js
  * 
  * Utility functions for filtering, grouping, date formatting,
@@ -140,32 +140,32 @@ export const getStatusConfig = (status) => {
       return {
         className: 'status-verified',
         label: 'Verified',
-        color: '#16a34a'
+        color: '#26966C'
       };
     case 'Under Review':
       return {
         className: 'status-under-review',
         label: 'Under Review',
-        color: '#7c3aed'
+        color: '#7C3AED'
       };
     case 'Uploaded':
       return {
         className: 'status-uploaded',
         label: 'Uploaded',
-        color: '#2563eb'
+        color: '#4285D4'
       };
     case 'Rejected':
       return {
         className: 'status-rejected',
         label: 'Rejected',
-        color: '#dc2626'
+        color: '#DC5656'
       };
     case 'Pending':
     default:
       return {
         className: 'status-pending',
         label: 'Pending',
-        color: '#d97706'
+        color: '#E6A23C'
       };
   }
 };

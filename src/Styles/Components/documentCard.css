@@ -1,443 +1,343 @@
 /**
- * APPLEN SOLUTIONS – DJ Investor Portal
+ * NEEL DARJI – Investor Portal
  * File: src/Styles/Components/documentCard.css
  * 
- * High-End Financial SaaS Document Card & Reviewer Audit Ledger Row
- * Features subtle borders, left status accents, structured file metadata chips,
- * compliance rejection callouts, and institutional action buttons.
+ * Compact Horizontal Document Row Layout
+ * Clean 3-zone grid: Left (Identity & Tags), Center (File Meta), Right (Status & Actions)
  */
 
-.document-card {
-  background: #FFFFFF;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--color-border);
-  box-shadow: var(--shadow-xs);
-  padding: 1.15rem 1.35rem;
-  transition: all var(--transition-fast);
+.doc-row {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.95rem;
-  position: relative;
+  gap: 0.65rem;
+  padding: 0.85rem 1.15rem;
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-border-subtle);
+  border-left: 3px solid transparent;
+  transition: background var(--transition-fast);
 }
 
-.document-card:hover {
-  border-color: var(--color-border-hover);
-  box-shadow: var(--shadow-sm);
+.doc-row:last-child {
+  border-bottom: none;
 }
 
-/* ==========================================================================
-   LEFT STATUS BORDER ACCENTS (Subtle 3px strip)
-   ========================================================================== */
-.document-card.status-border-verified {
-  border-left: 3.5px solid var(--color-accent-green);
+.doc-row:hover {
+  background: #FAFBFD;
 }
 
-.document-card.status-border-under-review {
-  border-left: 3.5px solid var(--color-status-review);
+/* Subtle left status accent strip */
+.doc-row.status-border-verified {
+  border-left-color: var(--color-accent-green);
 }
 
-.document-card.status-border-uploaded {
-  border-left: 3.5px solid var(--color-status-uploaded);
+.doc-row.status-border-under-review {
+  border-left-color: var(--color-status-review);
 }
 
-.document-card.status-border-pending {
-  border-left: 3.5px solid var(--color-status-pending);
+.doc-row.status-border-uploaded {
+  border-left-color: var(--color-status-uploaded-solid);
 }
 
-.document-card.status-border-rejected {
-  border-left: 3.5px solid var(--color-status-rejected);
+.doc-row.status-border-pending {
+  border-left-color: var(--color-status-pending-solid);
 }
 
-/* ==========================================================================
-   HEADER SECTION: TITLE, GUIDANCE, TAGS & STATUS
-   ========================================================================== */
-.card-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
+.doc-row.status-border-rejected {
+  border-left-color: var(--color-status-rejected);
+}
+
+/* Main horizontal 3-zone grid */
+.doc-row-main {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.35fr) minmax(220px, 1.4fr) auto;
+  align-items: center;
   gap: 1.25rem;
 }
 
-.card-title-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.card-title-row {
+/* ==========================================================================
+   LEFT ZONE: File Icon, Title, Mandatory Badge, Category
+   ========================================================================== */
+.doc-row-left {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.doc-file-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-light);
+  color: var(--color-text-secondary);
+}
+
+.doc-file-icon.is-pdf {
+  background: #FDF2F2;
+  color: var(--color-status-rejected);
+  border-color: #F6D5D5;
+}
+
+.doc-file-icon.is-img {
+  background: var(--color-status-uploaded-bg);
+  color: var(--color-status-uploaded);
+  border-color: var(--color-status-uploaded-border);
+}
+
+.doc-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 0;
+}
+
+.doc-title-line {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
   flex-wrap: wrap;
 }
 
-.card-title {
-  font-family: var(--font-display);
-  font-size: 1.025rem;
-  font-weight: 700;
-  color: var(--color-dark-navy);
+.doc-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
   margin: 0;
   letter-spacing: -0.01em;
 }
 
 .tag-required {
-  font-size: 0.65rem;
+  font-size: 0.625rem;
   font-weight: 700;
   text-transform: uppercase;
-  color: #B91C1C;
-  background: #FEF2F2;
-  border: 1px solid #FECACA;
-  padding: 0.15rem 0.45rem;
-  border-radius: var(--radius-sm);
   letter-spacing: 0.04em;
+  color: #B43838;
+  background: var(--color-status-rejected-bg);
+  border: 1px solid var(--color-status-rejected-border);
+  padding: 0.08rem 0.38rem;
+  border-radius: 5px;
+  line-height: 1.3;
+}
+
+.doc-category-line {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
 }
 
 .tag-category {
   font-size: 0.6875rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--color-text-secondary);
-  background: var(--color-bg-light);
-  border: 1px solid var(--color-border);
-  padding: 0.15rem 0.55rem;
-  border-radius: var(--radius-sm);
+  white-space: nowrap;
 }
 
-.card-guidance {
-  font-size: 0.8125rem;
-  color: var(--color-text-secondary);
-  margin: 0;
-  line-height: 1.45;
+.doc-guidance-hint {
+  font-size: 0.7rem;
+  color: var(--color-text-light);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* ==========================================================================
-   FILE METADATA DETAILS (Compact Financial Ledger Style)
+   CENTER ZONE: Uploaded File Metadata
    ========================================================================== */
-.card-file-details {
-  background: var(--color-bg-subtle);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  padding: 0.65rem 0.85rem;
+.doc-row-center {
+  min-width: 0;
+}
+
+.doc-file-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  min-width: 0;
+}
+
+.doc-file-name {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.doc-file-submeta {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  gap: 0.38rem;
+  font-size: 0.715rem;
+  color: var(--color-text-secondary);
   flex-wrap: wrap;
 }
 
-.file-info-main {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  min-width: 0;
-}
-
-.file-format-icon {
-  width: 32px;
-  height: 32px;
-  background: #FFFFFF;
-  border: 1px solid var(--color-border);
+.file-format-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
   color: var(--color-primary-navy);
-  border-radius: var(--radius-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.1rem;
-  flex-shrink: 0;
+  background: var(--color-bg-light);
+  border: 1px solid var(--color-border);
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
 }
 
-.file-text-meta {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
+.meta-dot {
+  color: var(--color-border-hover);
 }
 
-.file-name {
-  font-size: 0.825rem;
-  font-weight: 600;
-  color: var(--color-dark-navy);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100%;
-}
-
-.file-submeta {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.725rem;
-  color: var(--color-text-muted);
-}
-
-.file-date {
-  display: flex;
+.doc-file-date {
+  display: inline-flex;
   align-items: center;
   gap: 0.25rem;
 }
 
-/* ==========================================================================
-   REJECTION REASON AUDIT CALLOUT
-   ========================================================================== */
-.rejection-alert {
-  background: #FEF2F2;
-  border: 1px solid #FECACA;
-  border-radius: var(--radius-sm);
-  padding: 0.75rem 1rem;
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-}
-
-.rejection-icon {
-  font-size: 1.15rem;
-  color: var(--color-status-rejected);
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-.rejection-text-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.rejection-title {
-  font-size: 0.75rem;
-  font-weight: 800;
-  color: #991B1B;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin: 0;
-}
-
-.rejection-reason-text {
-  font-size: 0.8125rem;
-  color: #B91C1C;
-  line-height: 1.45;
-  margin: 0;
-}
-
-/* ==========================================================================
-   ACTIONS ROW & BUTTONS
-   ========================================================================== */
-.card-actions-row {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  padding-top: 0.65rem;
-  border-top: 1px solid var(--color-border-subtle);
-}
-
-.card-btn {
+.doc-empty-file {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.45rem 0.85rem;
   font-size: 0.785rem;
-  font-weight: 600;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: all var(--transition-fast);
-  border: 1px solid transparent;
-}
-
-.card-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.card-btn svg {
-  font-size: 0.95rem;
-}
-
-/* Variant overrides */
-.btn-danger-outline {
-  background: #FFFFFF;
-  color: var(--color-status-rejected);
-  border-color: #FECACA;
-}
-
-.btn-danger-outline:hover:not(:disabled) {
-  background: #FEE2E2;
-}
-
-.card-status-info {
-  font-size: 0.785rem;
-  color: var(--color-text-muted);
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
+  color: var(--color-text-light);
 }
 
 /* ==========================================================================
-   REVIEWER MODE STRUCTURED AUDIT ROW STYLING & PENDING SECTION
+   RIGHT ZONE: Status Badge & Contextual Actions
    ========================================================================== */
-.reviewer-status-cell {
+.doc-row-right {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
+  gap: 0.85rem;
+  flex-wrap: wrap;
 }
 
-/* Dedicated styling for Pending Document File cell in Reviewer Mode */
-.reviewer-pending-file-cell {
+.doc-status-slot {
   display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  padding: 0.45rem 0.75rem;
-  background: #FFFBEB;
-  border: 1px dashed #FCD34D;
-  border-radius: var(--radius-sm, 6px);
-  min-width: 0;
-  transition: all 0.2s ease;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 108px;
 }
 
-.reviewer-pending-file-cell:hover {
-  background: #FEF3C7;
-  border-color: #F59E0B;
+.doc-actions-slot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  flex-wrap: wrap;
 }
 
-.pending-file-chip {
+.row-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  font-size: 0.775rem;
-  font-weight: 700;
-  color: #B45309;
-}
-
-.pending-file-chip svg {
-  font-size: 0.85rem;
-  color: #D97706;
-}
-
-.pending-file-subtext {
-  font-size: 0.7rem;
-  color: #92400E;
-  opacity: 0.9;
-}
-
-/* Reviewer Action Pending Badge */
-.reviewer-pending-action-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.38rem 0.85rem;
-  font-size: 0.775rem;
-  font-weight: 700;
-  color: #92400E;
-  background: #FEF3C7;
-  border: 1px solid #FDE68A;
-  border-radius: var(--radius-sm, 6px);
+  justify-content: center;
+  gap: 0.32rem;
+  height: 31px;
+  padding: 0 0.68rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  cursor: pointer;
   white-space: nowrap;
-  box-shadow: 0 1px 2px rgba(245, 158, 11, 0.08);
+  transition: all var(--transition-fast);
 }
 
-.reviewer-pending-action-chip svg {
-  color: #D97706;
+.row-btn svg {
+  font-size: 0.85rem;
+  flex-shrink: 0;
 }
 
-/* Pending Document Card Specific Tint & Border */
-.document-card.status-border-pending {
-  border-left: 3.5px solid #F59E0B;
+.btn-danger-outline {
+  background: var(--color-white);
+  color: var(--color-status-rejected);
+  border-color: var(--color-status-rejected-border);
 }
 
-.document-card.status-border-pending:hover {
-  border-color: #FCD34D;
-  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.08);
+.btn-danger-outline:hover:not(:disabled) {
+  background: var(--color-status-rejected-bg);
 }
 
-.reviewer-checklist-view .document-card.status-border-pending {
-  background: #FFFDF9;
+.btn-warning-outline {
+  background: var(--color-white);
+  color: var(--color-status-pending);
+  border-color: var(--color-status-pending-border);
 }
 
-@media (min-width: 961px) {
-  .reviewer-checklist-view .document-card {
-    display: grid;
-    grid-template-columns: 2.5fr 2fr 1.25fr 1.75fr;
-    align-items: center;
-    gap: 1.25rem;
-    padding: 0.95rem 1.35rem;
+.btn-warning-outline:hover:not(:disabled) {
+  background: var(--color-status-pending-bg);
+}
+
+.row-status-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.row-status-note.review {
+  color: var(--color-status-review);
+}
+
+.row-status-note.pending {
+  color: var(--color-status-pending);
+}
+
+/* Inline upload drawer inside row */
+.doc-row-drawer {
+  padding-top: 0.25rem;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .doc-row-main {
+    grid-template-columns: minmax(180px, 1fr) minmax(180px, 1.1fr);
+    gap: 0.75rem 1rem;
   }
-
-  .reviewer-checklist-view .card-header {
-    margin: 0;
-    align-items: center;
-  }
-
-  .reviewer-checklist-view .card-file-details {
-    padding: 0.45rem 0.65rem;
-    background: transparent;
-    border-color: transparent;
-  }
-
-  .reviewer-checklist-view .card-actions-row {
-    border-top: none;
-    padding-top: 0;
-    justify-content: flex-end;
-  }
-
-  .reviewer-checklist-view .rejection-alert {
+  .doc-row-right {
     grid-column: 1 / -1;
-    margin-top: 0.5rem;
+    justify-content: space-between;
+    padding-top: 0.45rem;
+    border-top: 1px solid var(--color-border-subtle);
+  }
+  .doc-status-slot {
+    min-width: auto;
+    justify-content: flex-start;
   }
 }
 
-@media (max-width: 960px) {
-  .reviewer-card-mode {
-    display: flex;
+@media (max-width: 680px) {
+  .doc-row {
+    padding: 0.85rem 0.9rem;
+  }
+  .doc-row-main {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+  }
+  .doc-guidance-hint {
+    display: none;
+  }
+  .doc-row-right {
     flex-direction: column;
-    gap: 0.85rem;
+    align-items: stretch;
+    gap: 0.55rem;
   }
-
-  .reviewer-status-cell {
-    margin-top: -0.25rem;
+  .doc-actions-slot {
+    justify-content: flex-start;
   }
-}
-
-@media (max-width: 640px) {
-  .document-card {
-    padding: 1rem;
-    gap: 0.85rem;
-  }
-  .card-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.65rem;
-  }
-  .card-actions-row {
-    justify-content: stretch;
-    width: 100%;
-    gap: 0.45rem;
-  }
-  .card-actions-row .card-btn {
+  .doc-actions-slot .row-btn {
     flex: 1 1 auto;
-    min-width: 120px;
-    justify-content: center;
-    padding: 0.5rem 0.75rem;
-  }
-  .reviewer-pending-action-chip {
-    width: 100%;
-    justify-content: center;
-    padding: 0.45rem 0.75rem;
-  }
-  .card-status-info {
-    width: 100%;
-    justify-content: center;
-    text-align: center;
-  }
-  .rejection-alert {
-    flex-direction: column;
-    gap: 0.45rem;
-  }
-}
-
-@media (max-width: 420px) {
-  .document-card {
-    padding: 0.85rem;
-  }
-  .card-actions-row .card-btn {
-    width: 100%;
-    flex: 1 1 100%;
+    min-width: 96px;
   }
 }

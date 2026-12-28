@@ -1,5 +1,5 @@
 /**
- * APPLEN SOLUTIONS – DJ Investor Portal
+ * NEEL DARJI – Investor Portal
  * File: src/App.jsx
  * 
  * Master Application Shell with React Router DOM:
@@ -7,7 +7,7 @@
  * - Route: /documents -> InvestorDashboard (Documents & KYC)
  * - Route: /holdings -> Holdings (Asset Allocation & Portfolio NAV)
  * - Route: /capital-calls -> CapitalCalls (Drawdowns & Wire Notices)
- * - Route: /reviewer -> ReviewerDashboard (Compliance Audit Desk)
+ * - Route: /reviewer -> ReviewerDashboard (Compliance Audit Desk - guarded by workspace access)
  */
 
 import React from 'react';
@@ -22,8 +22,6 @@ import { useDocuments } from './Hooks/useDocuments.js';
 import { 
   FiShield, 
   FiLock, 
-  FiMail, 
-  FiPhone, 
   FiMapPin, 
   FiClock,
   FiChevronRight
@@ -32,8 +30,30 @@ import './App.css';
 
 const CURRENT_YEAR = 2026;
 
+/**
+ * Current demo session metadata.
+ * NOTE: This frontend-only repository has no backend authentication service yet.
+ * Replace `authorizedWorkspaces` with server-verified session claims when integrating an API.
+ */
+const CURRENT_SESSION = {
+  authorizedWorkspaces: ['investor', 'reviewer'],
+  investor: {
+    name: 'David Jenkins',
+    initials: 'DJ',
+    role: 'Accredited LP Investor',
+    accountLabel: 'Account #DJ-7729-LP • Series A',
+    email: 'david.jenkins@jenkins-holdings.com'
+  },
+  reviewer: {
+    name: 'Sarah Vance',
+    initials: 'SV',
+    role: 'Senior Compliance Officer',
+    accountLabel: 'Compliance Officer #CO-8910',
+    email: ''
+  }
+};
+
 function App() {
-  // Master document state & audit workflow methods from custom hook
   const {
     documents,
     stats,
@@ -44,28 +64,26 @@ function App() {
     removeDocument,
     startReview,
     verifyDocument,
-    rejectDocument,
-    resetToMockData
+    rejectDocument
   } = useDocuments();
 
-  // Count items awaiting compliance audit (Uploaded + Under Review)
+  const canAccessReviewer = CURRENT_SESSION.authorizedWorkspaces.includes('reviewer');
   const pendingReviewerCount = stats.uploaded + stats.underReview;
 
   return (
     <div className="app-container">
-      {/* Universal Institutional Navbar with React Router NavLinks */}
+      {/* Universal Institutional Navbar */}
       <Navbar
         pendingReviewCount={pendingReviewerCount}
-        onResetData={resetToMockData}
+        authorizedWorkspaces={CURRENT_SESSION.authorizedWorkspaces}
+        sessionProfiles={CURRENT_SESSION}
       />
 
       {/* Main Routed Views */}
       <div className="app-main">
         <Routes>
-          {/* Main Landing Home Page */}
           <Route path="/" element={<Home />} />
 
-          {/* Investor Mode -> Documents & KYC Checklist */}
           <Route
             path="/documents"
             element={
@@ -81,66 +99,66 @@ function App() {
             }
           />
 
-          {/* Holdings & Asset Allocation */}
           <Route path="/holdings" element={<Holdings />} />
 
-          {/* Capital Calls & Drawdown Schedule */}
           <Route path="/capital-calls" element={<CapitalCalls />} />
 
-          {/* Reviewer Mode -> Compliance Verification Desk */}
           <Route
             path="/reviewer"
             element={
-              <ReviewerDashboard
-                documents={documents}
-                stats={stats}
-                actionNotification={actionNotification}
-                onClearNotification={clearNotification}
-                onStartReview={startReview}
-                onVerifyDocument={verifyDocument}
-                onRejectDocument={rejectDocument}
-              />
+              canAccessReviewer ? (
+                <ReviewerDashboard
+                  documents={documents}
+                  stats={stats}
+                  actionNotification={actionNotification}
+                  onClearNotification={clearNotification}
+                  onStartReview={startReview}
+                  onVerifyDocument={verifyDocument}
+                  onRejectDocument={rejectDocument}
+                />
+              ) : (
+                <Navigate to="/documents" replace />
+              )
             }
           />
 
-          {/* Catch-all fallback: redirect to Home */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>
 
-      {/* Portal Global Institutional Footer */}
+      {/* Compact 3-Section Global Footer */}
       <footer className="app-footer" role="contentinfo">
         <div className="footer-container">
           <div className="footer-top-grid">
-            {/* Column 1: Branding & Description */}
+            {/* Section 1: Branding */}
             <div className="footer-brand-col">
               <Link to="/" className="footer-brand-header">
                 <div className="footer-logo-icon" aria-hidden="true">
-                  <span className="footer-logo-monogram">DJ</span>
+                  <span className="footer-logo-monogram">ND</span>
                 </div>
                 <div>
-                  <div className="footer-brand-title">APPLEN SOLUTIONS</div>
-                  <div className="footer-brand-subtitle">DJ INVESTOR PORTAL</div>
+                  <div className="footer-brand-title">NEEL DARJI</div>
+                  <div className="footer-brand-subtitle">Investor Document Management Portal</div>
                 </div>
               </Link>
               <p className="footer-brand-desc">
-                Institutional-grade wealth management and document compliance infrastructure for accredited limited partners, family offices, and fund managers.
+                Institutional-grade investor document management and KYC compliance infrastructure for accredited limited partners, family offices, and fund managers.
               </p>
               <div className="footer-badges">
                 <span className="security-badge">
                   <FiShield aria-hidden="true" />
-                  <span>256-Bit SSL Client Encryption</span>
+                  <span>Encrypted Session</span>
                 </span>
-                <span className="security-badge" style={{ color: '#475569' }}>
+                <span className="security-badge">
                   <FiLock aria-hidden="true" />
-                  <span>KYC / AML Compliant</span>
+                  <span>KYC / AML Compliance</span>
                 </span>
               </div>
             </div>
 
-            {/* Column 2: Navigation Links */}
+            {/* Section 2: Navigation */}
             <div className="footer-nav-col">
-              <h4 className="footer-col-title">Portal Navigation</h4>
+              <h4 className="footer-col-title">Navigation</h4>
               <ul className="footer-nav-list">
                 <li>
                   <Link to="/" className="footer-nav-link">
@@ -166,30 +184,24 @@ function App() {
                     <span>Capital Calls</span>
                   </Link>
                 </li>
-                <li>
-                  <Link to="/reviewer" className="footer-nav-link">
-                    <FiChevronRight aria-hidden="true" />
-                    <span>Compliance Review Desk</span>
-                  </Link>
-                </li>
+                {canAccessReviewer && (
+                  <li>
+                    <Link to="/reviewer" className="footer-nav-link">
+                      <FiChevronRight aria-hidden="true" />
+                      <span>Compliance Review Desk</span>
+                    </Link>
+                  </li>
+                )}
               </ul>
             </div>
 
-            {/* Column 3: Contact Information Placeholder */}
+            {/* Section 3: Contact */}
             <div className="footer-contact-col">
-              <h4 className="footer-col-title">Investor Relations &amp; Inquiries</h4>
+              <h4 className="footer-col-title">Contact</h4>
               <p className="footer-contact-text">
-                Direct assistance for LP onboarding, compliance verification, and wire drawdown notices.
+                Direct assistance for LP onboarding, compliance verification, and capital call notices.
               </p>
               <div className="footer-contact-details">
-                <div className="contact-item">
-                  <FiMail aria-hidden="true" />
-                  <span>investor-relations@applen-solutions.demo</span>
-                </div>
-                <div className="contact-item">
-                  <FiPhone aria-hidden="true" />
-                  <span>+1 (800) 555-APPLEN (Toll-Free Desk)</span>
-                </div>
                 <div className="contact-item">
                   <FiMapPin aria-hidden="true" />
                   <span>100 Financial District Blvd, Suite 4200, New York, NY</span>
@@ -202,15 +214,15 @@ function App() {
             </div>
           </div>
 
-          {/* Bottom Bar: Copyright & Compliance */}
+          {/* Compact Copyright Bottom Bar */}
           <div className="footer-bottom-bar">
             <div className="footer-copyright">
-              &copy; {CURRENT_YEAR} APPLEN SOLUTIONS Inc. All rights reserved. DJ Investor Portal is a private, confidential LP communications system.
+              &copy; {CURRENT_YEAR} NEEL DARJI. All rights reserved. NEEL DARJI Investor Portal is a private, confidential LP communications system.
             </div>
             <div className="footer-disclaimers">
               <span>Confidential &amp; Proprietary</span>
               <span className="footer-dot">•</span>
-              <span>Tier-1 Accredited Portal</span>
+              <span>Investor Document Management Portal</span>
             </div>
           </div>
         </div>

@@ -1,36 +1,52 @@
 /**
- * APPLEN SOLUTIONS – DJ Investor Portal
+ * NEEL DARJI – Investor Portal
  * File: src/Components/FilterPanel.jsx
  * 
- * Interactive filter panel for switching categories (Identity, Financial, Immigration)
- * and statuses (Pending, Uploaded, Under Review, Verified, Rejected) with reset capability.
+ * Unified Document Management Toolbar:
+ * - Left: Search input
+ * - Center: Category filter tabs (All Categories, Identity, Financial, Immigration)
+ * - Right: Status dropdown
+ * - Below: Compact displayed count, category summary, and conditional Clear Filters action
  */
 
 import React from 'react';
-import { FiRotateCcw, FiLayers, FiActivity } from 'react-icons/fi';
+import { FiRotateCcw } from 'react-icons/fi';
+import SearchBar from './SearchBar.jsx';
 import { DOCUMENT_CATEGORIES, DOCUMENT_STATUSES } from '../Utils/documentHelpers.js';
 import '../Styles/Components/filterPanel.css';
 
 const FilterPanel = ({
+  searchTerm = '',
+  onSearchChange,
+  searchPlaceholder = 'Search by document name or filename...',
   categoryFilter,
   onCategoryChange,
   statusFilter,
   onStatusChange,
   onResetFilters,
   totalMatching,
-  totalDocuments
+  totalDocuments,
+  categorySummary = ''
 }) => {
-  const isFiltered = categoryFilter !== 'All' || statusFilter !== 'All';
+  const isFiltered =
+    searchTerm.trim() !== '' || categoryFilter !== 'All' || statusFilter !== 'All';
 
   return (
-    <div className="filter-panel" aria-label="Document Filters">
-      <div className="filter-controls-row">
-        {/* Category Filters */}
-        <div className="filter-group">
-          <span className="filter-label">
-            <FiLayers aria-hidden="true" />
-            Category:
-          </span>
+    <div className="document-toolbar-wrap" aria-label="Document Controls and Filters">
+      <div className="filter-panel">
+        {/* Left: Search */}
+        {onSearchChange && (
+          <div className="toolbar-search-slot">
+            <SearchBar
+              searchTerm={searchTerm}
+              onSearchChange={onSearchChange}
+              placeholder={searchPlaceholder}
+            />
+          </div>
+        )}
+
+        {/* Center: Category Tabs */}
+        <div className="toolbar-categories-slot" role="group" aria-label="Category filters">
           <div className="filter-chips">
             <button
               type="button"
@@ -52,12 +68,8 @@ const FilterPanel = ({
           </div>
         </div>
 
-        {/* Status Filters */}
-        <div className="filter-group">
-          <span className="filter-label">
-            <FiActivity aria-hidden="true" />
-            Status:
-          </span>
+        {/* Right: Status Select */}
+        <div className="toolbar-status-slot">
           <select
             className="filter-select"
             value={statusFilter}
@@ -71,33 +83,41 @@ const FilterPanel = ({
               </option>
             ))}
           </select>
-
-          {isFiltered && (
-            <button
-              type="button"
-              className="btn-reset-filters"
-              onClick={onResetFilters}
-              title="Reset all filters"
-            >
-              <FiRotateCcw aria-hidden="true" />
-              <span>Clear Filters</span>
-            </button>
-          )}
         </div>
       </div>
 
-      {/* Meta feedback line */}
+      {/* Compact Meta Summary Below Toolbar */}
       <div className="filter-meta-row">
-        <span>
-          Showing <strong>{totalMatching}</strong> of <strong>{totalDocuments}</strong> documents
-        </span>
+        <div className="filter-meta-left">
+          <span>
+            Showing <strong>{totalMatching}</strong> of <strong>{totalDocuments}</strong> documents
+          </span>
+          {categorySummary && (
+            <>
+              <span className="meta-separator" aria-hidden="true">•</span>
+              <span className="meta-category-summary">{categorySummary}</span>
+            </>
+          )}
+        </div>
+
         {isFiltered && (
-          <div className="filter-active-pills">
+          <div className="filter-meta-right">
             {categoryFilter !== 'All' && (
-              <span className="active-pill">Category: {categoryFilter}</span>
+              <span className="active-pill">{categoryFilter}</span>
             )}
             {statusFilter !== 'All' && (
-              <span className="active-pill">Status: {statusFilter}</span>
+              <span className="active-pill">{statusFilter}</span>
+            )}
+            {onResetFilters && (
+              <button
+                type="button"
+                className="btn-reset-filters"
+                onClick={onResetFilters}
+                title="Clear all active filters"
+              >
+                <FiRotateCcw aria-hidden="true" />
+                <span>Clear Filters</span>
+              </button>
             )}
           </div>
         )}

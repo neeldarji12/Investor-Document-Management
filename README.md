@@ -1,4 +1,4 @@
-# APPLEN SOLUTIONS – DJ Investor Portal
+# NEEL DARJI – Investor Portal
 ## Investor Document Management System
 
 A production-grade, responsive, frontend-only Investor Document Management System built with **React.js**, **Vite**, **JavaScript (ES6+)**, and custom **CSS3**.
@@ -151,4 +151,3 @@ stateDiagram-v2
 - **Maximum File Size**: 5 MB (`5,242,880` bytes)
 - **Validation Handling**: Immediate field-specific error banners preventing invalid file uploads
 - **Memory Safety**: `URL.revokeObjectURL()` called when files are replaced, removed, or unmounted
-- **Data Immortality**: Includes a **Reset Data** button in the navbar to reset to the initial 8 mock documents at any point.

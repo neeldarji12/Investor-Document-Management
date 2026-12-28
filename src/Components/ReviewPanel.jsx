@@ -1,13 +1,12 @@
 /**
- * APPLEN SOLUTIONS – DJ Investor Portal
+ * NEEL DARJI – Investor Portal
  * File: src/Components/ReviewPanel.jsx
  * 
- * Rejection workflow modal requiring reviewers to select or write a mandatory
- * rejection reason with preset compliance templates before returning the document to the investor.
+ * Reviewer feedback modal supporting both Rejection and Replacement Request workflows.
  */
 
 import React, { useState } from 'react';
-import { FiX, FiAlertOctagon } from 'react-icons/fi';
+import { FiX, FiAlertOctagon, FiRefreshCw } from 'react-icons/fi';
 import '../Styles/Components/reviewPanel.css';
 
 const REASON_TEMPLATES = [
@@ -21,6 +20,7 @@ const REASON_TEMPLATES = [
 const ReviewPanel = ({
   isOpen,
   document,
+  actionType = 'rejection', // 'rejection' | 'replacement'
   onConfirmReject,
   onClose
 }) => {
@@ -28,6 +28,8 @@ const ReviewPanel = ({
   const [errorNotice, setErrorNotice] = useState('');
 
   if (!isOpen || !document) return null;
+
+  const isReplacementRequest = actionType === 'replacement';
 
   const handleApplyTemplate = (template) => {
     setReasonText(template);
@@ -37,10 +39,10 @@ const ReviewPanel = ({
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!reasonText.trim()) {
-      setErrorNotice('A rejection reason is strictly mandatory so the investor can rectify the document.');
+      setErrorNotice('Please provide clear instructions so the investor knows what to update.');
       return;
     }
-    onConfirmReject(document.id, reasonText.trim());
+    onConfirmReject(document.id, reasonText.trim(), { isReplacementRequest });
     setReasonText('');
     setErrorNotice('');
   };
@@ -54,23 +56,27 @@ const ReviewPanel = ({
   return (
     <div className="review-panel-modal" role="dialog" aria-modal="true" aria-labelledby="reject-dialog-title">
       <div className="review-panel-card">
-        {/* Header */}
         <div className="review-panel-header">
           <div className="review-header-title">
-            <FiAlertOctagon className="icon-danger" aria-hidden="true" />
-            <h3 id="reject-dialog-title">Reject Document Submission</h3>
+            {isReplacementRequest ? (
+              <FiRefreshCw style={{ color: '#C47F17' }} aria-hidden="true" />
+            ) : (
+              <FiAlertOctagon className="icon-danger" aria-hidden="true" />
+            )}
+            <h3 id="reject-dialog-title">
+              {isReplacementRequest ? 'Request Replacement Document' : 'Reject Document Submission'}
+            </h3>
           </div>
           <button
             type="button"
             className="modal-close-btn"
             onClick={handleClose}
-            aria-label="Close rejection dialog"
+            aria-label="Close dialog"
           >
             <FiX />
           </button>
         </div>
 
-        {/* Form Body */}
         <form onSubmit={handleSubmit}>
           <div className="review-panel-body">
             <div className="doc-summary-badge">
@@ -81,7 +87,7 @@ const ReviewPanel = ({
             </div>
 
             <div>
-              <div className="reason-templates-title">Quick Compliance Rejection Templates:</div>
+              <div className="reason-templates-title">Quick Feedback Templates:</div>
               <div className="template-chips-grid">
                 {REASON_TEMPLATES.map((tmpl, index) => (
                   <button
@@ -98,9 +104,11 @@ const ReviewPanel = ({
 
             <div>
               <label htmlFor="rejection-textarea" className="reason-textarea-label">
-                <span>Detailed Rejection Reason (Mandatory):</span>
-                <span style={{ fontSize: '0.75rem', color: '#64748b' }}>
-                  {reasonText.length} characters
+                <span>
+                  {isReplacementRequest ? 'Replacement Instructions (Mandatory):' : 'Detailed Rejection Reason (Mandatory):'}
+                </span>
+                <span style={{ fontSize: '0.75rem', color: '#68778A' }}>
+                  {reasonText.length} chars
                 </span>
               </label>
               <textarea
@@ -111,19 +119,22 @@ const ReviewPanel = ({
                   setReasonText(e.target.value);
                   if (errorNotice) setErrorNotice('');
                 }}
-                placeholder="Explain clearly why this document was rejected and what specific corrections the investor needs to make..."
+                placeholder={
+                  isReplacementRequest
+                    ? 'Specify which updated or clearer document the investor should upload...'
+                    : 'Explain clearly why this document was rejected and what corrections are needed...'
+                }
                 rows={4}
                 required
               />
               {errorNotice && (
-                <p style={{ color: '#dc2626', fontSize: '0.8125rem', marginTop: '0.35rem' }}>
+                <p style={{ color: '#DC5656', fontSize: '0.8rem', marginTop: '0.35rem' }}>
                   {errorNotice}
                 </p>
               )}
             </div>
           </div>
 
-          {/* Footer */}
           <div className="review-panel-footer">
             <button
               type="button"
@@ -137,7 +148,7 @@ const ReviewPanel = ({
               className="btn-reject-confirm"
               disabled={!reasonText.trim()}
             >
-              Confirm Rejection &amp; Notify Investor
+              {isReplacementRequest ? 'Send Replacement Request' : 'Confirm Rejection'}
             </button>
           </div>
         </form>
